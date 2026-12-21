@@ -690,7 +690,6 @@ async function handleCalculatorSubmit(e) {
 function initMascotMotion() {
   var button = document.getElementById('mascotMotionToggle');
   if (!button) return;
-  var media = window.matchMedia('(prefers-reduced-motion: reduce)');
   var preference = null;
   try {
     var saved = localStorage.getItem('doctor-carpincho-motion');
@@ -698,7 +697,8 @@ function initMascotMotion() {
   } catch (_error) { /* El control funciona aunque el almacenamiento esté bloqueado. */ }
 
   function applyPreference() {
-    var running = preference ? preference === 'running' : !media.matches;
+    // Arrancar animado; solo una pausa elegida con el botón lo detiene.
+    var running = preference !== 'paused';
     document.documentElement.dataset.mascotMotion = running ? 'running' : 'paused';
     button.textContent = running ? 'Pausar mascota' : 'Animar mascota';
     button.setAttribute('aria-pressed', String(running));
@@ -713,7 +713,6 @@ function initMascotMotion() {
     try { localStorage.setItem('doctor-carpincho-motion', preference); } catch (_error) {}
     applyPreference();
   });
-  media.addEventListener('change', applyPreference);
   applyPreference();
   button.hidden = false;
 }
