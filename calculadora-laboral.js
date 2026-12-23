@@ -156,7 +156,7 @@ const AYUDA = {
   con: 'Solo corresponde la liquidación final.',
   ren: 'Solo corresponde la liquidación final.'
 };
-let inc = {}, esEjemplo = true, R = null, datos = null;
+let inc = {}, esEjemplo = false, R = null, datos = null;
 
 function poner(v) {
   for (const c of campos) if (c.type === 'checkbox') c.checked = !!v[c.id]; else c.value = v[c.id] ?? (c.id === 'tipo' ? 'sin' : '');
@@ -312,12 +312,12 @@ $('form').addEventListener('change', ev => {
 });
 $('derog').addEventListener('toggle', cambio);
 $('cuerpo').addEventListener('change', ev => { const k = ev.target.dataset.r; if (k) { inc[k] = ev.target.checked; cambio(); } });
-$('limpiar').addEventListener('click', () => { poner({gozados: '0', smvm: '406.400'}); inc = {}; esEjemplo = false; $('derog').open = false; document.querySelectorAll('details.opcional').forEach(d => { d.open = false; }); cambio(); $('tipo').focus(); });
+$('limpiar').addEventListener('click', () => { poner({}); inc = {}; esEjemplo = false; $('derog').open = false; document.querySelectorAll('details.opcional').forEach(d => { d.open = false; }); cambio(); $('tipo').focus(); });
 $('cargarEj').addEventListener('click', () => { poner(EJ); inc = {}; esEjemplo = true; $('derog').open = false; document.querySelectorAll('details.opcional').forEach(d => { d.open = false; }); cambio(); });
 $('copiar').addEventListener('click', copiar);
 $('imprimir').addEventListener('click', imprimir);
 $('irRes').addEventListener('click', () => $('res').scrollIntoView());
 
-poner(EJ);
+poner({});
 dibujar();
 })();
