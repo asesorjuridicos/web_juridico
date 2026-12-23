@@ -263,7 +263,7 @@ ul, ol { list-style: none; }
 .header-nav {
   display: none;
   align-items: center;
-  gap: 1.75rem;
+  gap: 1.25rem;
 }
 @media (min-width: 768px) {
   .header-nav { display: flex; }
@@ -417,23 +417,36 @@ ul, ol { list-style: none; }
 
 @media (min-width: 1100px) {
   .hero-grid {
+    grid-template-columns: minmax(0, 1fr) minmax(320px, 460px);
     gap: 2.5rem;
-    align-items: start;
+    align-items: center;
   }
 }
 
-/* Insignia de apoyo a la Seleccion Argentina: sin recuadro y anclada al
-   borde superior derecho del hero, para que arranque debajo de la franja
-   sin depender del alto del texto de la izquierda. */
-.hero-flag-card {
-  position: absolute;
-  top: 26px;
-  /* Alineada con el borde derecho del contenido, donde termina "Contacto"
-     del menu: misma cuenta que hace .container (max-width 1120 + padding). */
-  right: max(2rem, calc((100% - 1120px) / 2 + 2rem));
-  z-index: 25;
-  max-width: 320px;
-  text-align: center;
+/* Banner de la calculadora laboral: ocupa el lugar de la antigua
+   insignia del hero y lleva a /calculadora-laboral. */
+.hero-calc-banner {
+  display: block;
+  width: 100%;
+  max-width: 460px;
+  justify-self: end;
+  border-radius: 14px;
+  overflow: hidden;
+  border: 1px solid rgba(212, 175, 55, 0.5);
+  box-shadow: 0 18px 40px rgba(0, 0, 0, 0.38);
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.hero-calc-banner:hover,
+.hero-calc-banner:focus-visible {
+  transform: translateY(-3px);
+  box-shadow: 0 22px 48px rgba(0, 0, 0, 0.48);
+}
+
+.hero-calc-banner img {
+  width: 100%;
+  height: auto;
+  display: block;
 }
 
 /* Franja de la bandera a todo el ancho, pegada al borde superior del hero */
@@ -456,47 +469,10 @@ ul, ol { list-style: none; }
   background: #ffffff;
 }
 
-/* Sin recuadro detras, el texto necesita sombra para leerse sobre la foto */
-.hero-flag-stars {
-  color: #f6b40e;
-  font-size: 1.9rem;
-  letter-spacing: 0.3em;
-  line-height: 1;
-  margin-bottom: 0.5rem;
-  text-shadow: 0 2px 10px rgba(0, 0, 0, 0.75);
-}
-
-.hero-flag-title {
-  font-family: 'Cormorant Garamond', serif;
-  color: #ffffff;
-  font-size: 1.75rem;
-  font-weight: 700;
-  line-height: 1.2;
-  margin-bottom: 0.25rem;
-  text-shadow: 0 2px 12px rgba(0, 0, 0, 0.8);
-}
-
-.hero-flag-sub {
-  color: rgba(255, 255, 255, 0.85);
-  font-size: 0.85rem;
-  line-height: 1.5;
-  text-shadow: 0 2px 10px rgba(0, 0, 0, 0.8);
-}
-
-/* En celular se achica para no empujar los botones de contacto */
 @media (max-width: 1099px) {
-  .hero-flag-card {
-    top: 20px;
-    right: 1.5rem;
-    max-width: 200px;
-  }
-
-  .hero-flag-stars {
-    font-size: 1.5rem;
-  }
-
-  .hero-flag-title {
-    font-size: 1.4rem;
+  .hero-calc-banner {
+    max-width: min(100%, 520px);
+    justify-self: start;
   }
 }
 
@@ -1924,6 +1900,12 @@ ul, ol { list-style: none; }
   color: #5f6875;
   font-size: 0.875rem;
   line-height: 1.65;
+}
+
+.practice-card a {
+  display: inline-block;
+  margin-top: 0.75rem;
+  font-weight: 700;
 }
 
 /* ===== TEAM ===== */

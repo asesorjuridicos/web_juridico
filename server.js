@@ -1409,6 +1409,11 @@ const server = http.createServer(async (req, res) => {
     return;
   }
 
+  if (pathname === '/calculadora-laboral' || pathname === '/calculadora-laboral/') {
+    serveStaticFile(req, res, '/calculadora-laboral.html');
+    return;
+  }
+
   serveStaticFile(req, res, pathname);
 });
 

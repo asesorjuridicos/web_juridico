@@ -1,0 +1,281 @@
+/* Calculadora de liquidación laboral — paleta del estudio */
+:root {
+  --navy: #2f3a4c;
+  --navy-deep: #112a4a;
+  --gold: #d4af37;
+  --gold-dark: #b38a45;
+  --ink: #1b2637;
+  --muted: #5f6875;
+  --line: #d9deE6;
+  --field: #ffffff;
+  --page: #f4f6f8;
+  --card: #ffffff;
+  --bad: #a81e1e;
+  --warn: #fff6de;
+}
+
+* { box-sizing: border-box; min-width: 0; }
+[hidden] { display: none !important; }
+
+body.calc-page {
+  margin: 0;
+  background: var(--page);
+  color: var(--ink);
+  font: 16px/1.5 Manrope, "Segoe UI", system-ui, sans-serif;
+  overflow-x: clip;
+}
+
+.calc-hero {
+  background: var(--navy);
+  color: #fff;
+  padding: 2.2rem 0 2rem;
+}
+
+.calc-hero .container { max-width: 1240px; }
+
+.calc-hero h1 {
+  font-family: "Cormorant Garamond", Georgia, serif;
+  font-size: clamp(2rem, 4vw, 2.8rem);
+  font-weight: 700;
+  line-height: 1.1;
+  margin: 0 0 0.6rem;
+}
+
+.calc-hero p {
+  max-width: 70ch;
+  margin: 0;
+  color: #d7deea;
+}
+
+.calc-kicker {
+  color: var(--gold);
+  text-transform: uppercase;
+  letter-spacing: 0.14em;
+  font-size: 0.75rem;
+  font-weight: 700;
+  margin: 0 0 0.55rem;
+}
+
+.calc-main {
+  max-width: 1240px;
+  margin: 0 auto;
+  padding: 1.6rem max(4vw, 16px) 3rem;
+  display: grid;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+  gap: 2rem;
+  align-items: start;
+}
+
+.calc-panel {
+  background: var(--card);
+  border: 1px solid rgba(47, 58, 76, 0.1);
+  border-radius: 12px;
+  padding: 1.25rem 1.2rem 1.4rem;
+  box-shadow: 0 10px 28px -22px rgba(17, 42, 74, 0.45);
+}
+
+.calc-panel h2,
+.calc-result h2 {
+  font-family: "Cormorant Garamond", Georgia, serif;
+  font-size: 1.7rem;
+  font-weight: 700;
+  line-height: 1.2;
+  margin: 0 0 0.85rem;
+  color: var(--navy);
+}
+
+.campo { margin-bottom: 1rem; }
+.campo > label { display: block; font-weight: 600; margin-bottom: 0.25rem; }
+.ayuda { font-size: 0.84rem; color: var(--muted); margin: 0.25rem 0 0; }
+.error { font-size: 0.88rem; color: var(--bad); margin: 0.25rem 0 0; font-weight: 600; }
+.error:empty { display: none; }
+.dos { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 1rem; }
+
+input:not([type=checkbox]),
+select {
+  width: 100%;
+  height: 44px;
+  padding: 0 10px;
+  font: inherit;
+  color: var(--ink);
+  background: var(--field);
+  border: 1px solid #8b95a3;
+  border-radius: 6px;
+}
+
+input[aria-invalid=true] { border: 2px solid var(--bad); }
+input:disabled { opacity: 0.55; }
+input[type=checkbox] {
+  width: 20px;
+  height: 20px;
+  margin: 2px 0 0;
+  accent-color: var(--navy);
+  flex: none;
+}
+
+.tilde {
+  display: flex;
+  gap: 10px;
+  align-items: flex-start;
+  padding: 0.55rem 0;
+  cursor: pointer;
+}
+
+:focus-visible { outline: 3px solid var(--gold); outline-offset: 2px; }
+
+details.opcional {
+  border-top: 1px solid var(--line);
+  margin-top: 0.4rem;
+}
+
+details.opcional summary {
+  cursor: pointer;
+  font-weight: 600;
+  padding: 0.85rem 0;
+  color: var(--navy);
+}
+
+details.opcional[open] { padding-bottom: 0.4rem; }
+
+button {
+  font: inherit;
+  font-weight: 600;
+  min-height: 44px;
+  padding: 8px 16px;
+  border-radius: 6px;
+  border: 1px solid var(--gold-dark);
+  background: transparent;
+  color: var(--navy);
+  cursor: pointer;
+}
+
+button.fuerte {
+  background: var(--navy);
+  border-color: var(--navy);
+  color: #fff;
+}
+
+.botones { display: flex; flex-wrap: wrap; gap: 10px; margin: 0.85rem 0; }
+.ejemplo { font-size: 0.88rem; color: var(--muted); margin-bottom: 0.75rem; }
+
+.datos-ant {
+  display: grid;
+  grid-template-columns: 3fr 2fr;
+  gap: 1rem;
+  border-bottom: 1px solid var(--line);
+  padding-bottom: 0.85rem;
+}
+
+.datos-ant span { display: block; color: var(--muted); font-size: 0.88rem; }
+.datos-ant b { font-size: 1.15rem; font-weight: 600; }
+
+.aviso {
+  background: var(--warn);
+  padding: 10px 12px;
+  border-radius: 6px;
+  margin: 12px 0 0;
+  font-size: 0.9rem;
+  border-left: 3px solid var(--gold);
+}
+
+table { width: 100%; border-collapse: collapse; }
+td { vertical-align: top; padding: 10px 0; border-bottom: 1px solid var(--line); }
+td:first-child { width: 32px; }
+td:last-child {
+  text-align: right;
+  white-space: nowrap;
+  padding-left: 12px;
+  font-variant-numeric: tabular-nums;
+  font-weight: 600;
+}
+td label { font-weight: 600; cursor: pointer; }
+td small { display: block; font-size: 0.84rem; color: var(--muted); line-height: 1.45; }
+tr.off td:last-child { color: var(--muted); font-weight: 400; text-decoration: line-through; }
+tr.no label, tr.no td:last-child { color: var(--muted); font-weight: 400; text-decoration: none; cursor: default; }
+.marca { font-size: 0.8rem; color: var(--gold-dark); }
+.leyenda { font-size: 0.84rem; color: var(--muted); margin: 0; }
+
+h3 { font-size: 1rem; margin: 1.4rem 0 0.15rem; color: var(--navy); }
+
+.sumas { margin: 1.4rem 0 0; }
+.sumas div { display: flex; justify-content: space-between; gap: 16px; padding: 7px 0; }
+.sumas dd { margin: 0; white-space: nowrap; font-variant-numeric: tabular-nums; }
+
+.total {
+  background: var(--navy);
+  color: #fff;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 4px 16px;
+  padding: 14px 16px;
+  border-radius: 8px;
+  margin-top: 8px;
+  border-bottom: 3px solid var(--gold);
+}
+
+.total b {
+  font-family: "Cormorant Garamond", Georgia, serif;
+  font-size: clamp(1.55rem, 3.4vw, 2.1rem);
+  font-variant-numeric: lining-nums tabular-nums;
+  white-space: nowrap;
+}
+
+.nota { font-size: 0.88rem; color: var(--muted); margin-top: 1rem; }
+#msj { font-size: 0.9rem; margin: 0; }
+#barra { display: none; }
+#impresion { display: none; }
+
+.calc-contacto {
+  margin-top: 1.1rem;
+  padding-top: 1rem;
+  border-top: 1px solid var(--line);
+}
+
+.calc-contacto a { color: var(--gold-dark); font-weight: 700; text-decoration: underline; }
+
+@media (max-width: 920px) {
+  .calc-main { grid-template-columns: minmax(0, 1fr); }
+  body.calc-page { padding-bottom: 72px; }
+  #barra {
+    position: fixed;
+    inset: auto 0 0;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    padding: 8px 16px;
+    background: var(--navy);
+    color: #fff;
+    z-index: 40;
+  }
+  #barra b { font-size: 1.15rem; font-variant-numeric: tabular-nums; }
+  #barra button { color: #fff; border-color: var(--gold); }
+}
+
+@media (max-width: 640px) {
+  .dos { grid-template-columns: 1fr; }
+}
+
+@media (max-width: 420px) {
+  .datos-ant { grid-template-columns: 1fr; gap: 8px; }
+}
+
+@media print {
+  @page { size: A4; margin: 14mm; }
+  body.calc-page { font-size: 10.5pt; padding: 0; background: #fff; color: #000; }
+  .header, .footer, .whatsapp-float, .calc-hero p, #form, .botones, #msj, #barra, tr.off, tr.no, td:first-child, .vacia, .calc-contacto { display: none !important; }
+  .calc-hero { background: none; color: #000; padding: 0; }
+  .calc-main { padding: 0; max-width: none; display: block; }
+  .calc-panel { border: 0; box-shadow: none; padding: 0; }
+  h1 { font-size: 20pt; margin-bottom: 10pt; }
+  h2 { font-size: 14pt; }
+  #impresion { display: block; margin: 0 0 12pt; }
+  h3 { margin: 12pt 0 0; break-after: avoid; }
+  td { padding: 5pt 0; }
+  td small, .leyenda, .nota { font-size: 9pt; color: #333; }
+  tr, .total, .sumas { break-inside: avoid; }
+  .total { background: none; color: #000; border: 1.5pt solid #000; }
+  .aviso { background: none; border: 1px solid #777; font-size: 9pt; }
+}
