@@ -1,0 +1,20 @@
+name: Mantener despierta la web
+
+# Render (plan Free) duerme el servicio tras ~15 minutos sin visitas.
+# Este workflow lo consulta cada 10 minutos para que siga activo.
+on:
+  schedule:
+    - cron: "*/10 * * * *"
+  workflow_dispatch:
+
+jobs:
+  ping:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Ping a la web
+        run: |
+          for url in https://asesoresjuridicos.com.ar/robots.txt https://web-juridico.onrender.com/robots.txt; do
+            code=$(curl -s -o /dev/null -m 120 --retry 2 -w '%{http_code}' "$url" || true)
+            echo "$url -> $code"
+          done
